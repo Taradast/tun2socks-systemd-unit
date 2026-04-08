@@ -1,0 +1,15 @@
+# debug / info / warning / error / silent
+loglevel: info
+# URL format: [protocol://]host[:port]
+proxy: socks5://127.0.0.1:1080
+# URL format: [driver://]name
+device: tun://tun2socks0
+# Maximum transmission unit for each packet
+mtu: 1500
+# Timeout for each UDP session, default value: 60 seconds
+udp-timeout: 120s
+# Execute a command after TUN device setup
+tun-post-up: 'bash -c "ip addr add 198.168.99.1/30 dev tun2socks0 && ip link set dev tun2socks0 up"'
+
+# Set firewall MARK помечаем tun пакеты
+#fwmark int

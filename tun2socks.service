@@ -1,0 +1,26 @@
+[Unit]
+Description=Tun2Socks Service
+After=network.target
+
+[Service]
+Type=exec
+User=tun2socks
+Group=tun2socks
+
+EnvironmentFile=/opt/tun2socks/.env
+
+ExecStart=/opt/tun2socks/tun2socks -device ${TUN_IF_NAME} -proxy socks5://${SOCKS_HOST}:${SOCKS_PORT}
+ExecStartPost=/opt/tun2socks/up.sh
+ExecStopPost=/opt/tun2socks/down.sh
+
+
+CapabilityBoundingSet=CAP_NET_ADMIN
+AmbientCapabilities=CAP_NET_ADMIN
+NoNewPrivileges=true
+DevicePolicy=closed
+DeviceAllow=/dev/net/tun rw
+
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
