@@ -11,10 +11,12 @@
 3) удалить добавленные маршруты **down.sh**  
 
 ## tun2socks binary
+```
 wget -q -o /tmp/tun2socks.zip https://github.com/xjasonlyu/tun2socks/releases/download/v2.6.0/tun2socks-freebsd-amd64.zip
 mkdir -p /usr/local/etc/tun2socks/
 unzip -p /tmp/tun2socks.zip tun2socks-freebsd-amd64 > /usr/local/etc/tun2socks/tun2socks
 chmod +x /usr/local/etc/tun2socks/tun2socks
+```
 
 ## Install
 ```
